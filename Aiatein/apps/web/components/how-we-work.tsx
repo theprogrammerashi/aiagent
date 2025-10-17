@@ -14,7 +14,7 @@ const steps = [
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/></svg>
     ),
-    image: "/how/omnichannel.png",
+    image: "1.png",
   },
   {
     key: "analytics",
@@ -26,7 +26,7 @@ const steps = [
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3v18h18"/><path d="M7 13v5"/><path d="M12 9v9"/><path d="M17 5v13"/></svg>
     ),
-    image: "/how/analytics.png",
+    image: "4.png",
   },
   {
     key: "control",
@@ -38,7 +38,7 @@ const steps = [
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 1l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z"/></svg>
     ),
-    image: "/how/control.png",
+    image: "5.png",
   },
   {
     key: "assistance",
@@ -50,7 +50,7 @@ const steps = [
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     ),
-    image: "/how/assistance.png",
+    image: "6.png",
   },
 ] as const
 
@@ -92,7 +92,7 @@ export function HowWeWork() {
               </div>
             </div>
             <div className="order-1 md:order-2">
-              <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border bg-background shadow-sm">
+              <div className="relative mx-auto w-full max-w-md overflow-hidden bg-background">
                 <div className="aspect-[4/3] w-full">
                   
                   <img src={current.image} alt={current.title} className="h-full w-full object-cover" />

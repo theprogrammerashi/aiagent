@@ -2,10 +2,38 @@
 
 import Link from "next/link"
 import { Button } from "@workspace/ui/components/button"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [solutionsOpen, setSolutionsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement | null>(null)
+
+  const solutions = [
+    { href: "/solutions/ecommerce", title: "Ecommerce", icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    ) },
+    { href: "/solutions/hotel", title: "Hotel", icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4"><path d="M3 22V8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M7 22V4"/><path d="M17 22V4"/><path d="M7 8h10"/></svg>
+    ) },
+    { href: "/solutions/ai-sales", title: "AI Sales", icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4"><path d="M3 3h18v4H3z"/><path d="M8 21V7"/><path d="M12 21V7"/><path d="M16 21V7"/></svg>
+    ) },
+    { href: "/solutions/customer-care", title: "Customer Care", icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    ) },
+  ] as const
+
+  useEffect(() => {
+    function onDocClick(e: MouseEvent) {
+      if (!dropdownRef.current) return
+      if (!dropdownRef.current.contains(e.target as Node)) {
+        setSolutionsOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", onDocClick)
+    return () => document.removeEventListener("mousedown", onDocClick)
+  }, [])
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -13,7 +41,31 @@ export function SiteHeader() {
           <span className="select-none font-extrabold tracking-tight text-black text-lg sm:text-xl md:text-2xl">AiStein.com</span>
         </Link>
         <nav className="hidden gap-6 text-sm md:flex">
-          <Link href="#solutions" className="text-black hover:opacity-80">Solutions</Link>
+          <div className="relative" ref={dropdownRef}>
+            <button
+              className="inline-flex items-center gap-1 text-black hover:opacity-80"
+              onClick={() => setSolutionsOpen((v) => !v)}
+              aria-expanded={solutionsOpen}
+            >
+              <span>Solutions</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`size-4 transition-transform ${solutionsOpen ? "rotate-180" : "rotate-0"}`}><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            {solutionsOpen && (
+              <div className="absolute left-0 top-full mt-2 w-56 rounded-xl border bg-background p-2 shadow-md">
+                {solutions.map((s) => (
+                  <Link
+                    key={s.href}
+                    href={s.href}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-muted"
+                    onClick={() => setSolutionsOpen(false)}
+                  >
+                    <span className="text-indigo-600">{s.icon}</span>
+                    <span>{s.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
           <Link href="#team" className="text-black hover:opacity-80">Team</Link>
           <Link href="#blog" className="text-black hover:opacity-80">Blog</Link>
           <Link href="#pricing" className="text-black hover:opacity-80">Prices</Link>
@@ -40,7 +92,23 @@ export function SiteHeader() {
       {open && (
         <div className="border-t bg-background md:hidden">
           <div className="container mx-auto grid gap-2 px-4 py-3 text-sm">
-            <Link href="#solutions" className="py-1 text-black">Solutions</Link>
+            <button
+              className="flex w-full items-center justify-between rounded-md py-1 text-left text-black"
+              onClick={() => setSolutionsOpen((v) => !v)}
+            >
+              <span>Solutions</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`size-4 transition-transform ${solutionsOpen ? "rotate-180" : "rotate-0"}`}><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            {solutionsOpen && (
+              <div className="ml-2 grid gap-1">
+                {solutions.map((s) => (
+                  <Link key={s.href} href={s.href} className="flex items-center gap-2 rounded-md px-2 py-2 hover:bg-muted" onClick={() => setOpen(false)}>
+                    <span className="text-indigo-600">{s.icon}</span>
+                    <span>{s.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
             <Link href="#team" className="py-1 text-black">Team</Link>
             <Link href="#blog" className="py-1 text-black">Blog</Link>
             <Link href="#pricing" className="py-1 text-black">Prices</Link>

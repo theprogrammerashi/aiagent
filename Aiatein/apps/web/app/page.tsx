@@ -8,10 +8,10 @@ export default function Page() {
     <section className="relative">
       <div className="container mx-auto grid grid-cols-1 items-center gap-10 px-6 sm:px-8 lg:px-12 py-12 md:grid-cols-2 md:py-20 max-w-5xl lg:gap-14">
         <div className="space-y-6">
-          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
             Free your team with an <span className="text-indigo-600">AI Agent</span> for customer conversations
           </h1>
-          <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
+          <p className="max-w-xl text-sm text-muted-foreground sm:text-base">
             Meet the voice and chat assistant that handles routine queries instantly, 24/7. Speed up responses, keep quality high, and never miss an opportunity.
           </p>
           <div className="flex flex-wrap items-center gap-3">
