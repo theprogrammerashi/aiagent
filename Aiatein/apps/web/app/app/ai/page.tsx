@@ -7,6 +7,8 @@ type AISection = "kb" | "chat" | "voice" | "integrations"
 export default function AIPage() {
   const [section, setSection] = useState<AISection>("kb")
   const [showStorage, setShowStorage] = useState(false)
+  const [showKBPicker, setShowKBPicker] = useState(false)
+  const [kbName, setKbName] = useState("Default Knowledge Base")
 
   return (
     <div className="grid min-h-screen grid-cols-1 md:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr]">
@@ -14,9 +16,11 @@ export default function AIPage() {
         <div className="flex h-full flex-col">
           <div className="px-4 py-3 text-sm font-semibold">AI</div>
           <nav className="flex-1 space-y-1 px-2">
-            <div className="px-2 pt-3 pb-1 text-xs font-medium text-muted-foreground">Knowledge Base</div>
-            <button onClick={() => setSection("kb")} className={`block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted ${section === "kb" ? "bg-muted" : ""}`}>
-              Default Knowledge Base
+            <button
+              onClick={() => { setSection("kb"); setShowKBPicker(true) }}
+              className={`block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-muted ${section === "kb" ? "bg-muted" : ""}`}
+            >
+              Knowledge Base
             </button>
 
             <div className="px-2 pt-4 pb-1 text-xs font-medium text-muted-foreground">AI Behavior</div>
@@ -42,7 +46,9 @@ export default function AIPage() {
       </aside>
 
       <section className="flex min-h-[60vh] flex-col">
-        {section === "kb" && <KBSection />}
+        {section === "kb" && (
+          <KBSection kbName={kbName} onOpenPicker={() => setShowKBPicker(true)} />
+        )}
         {section === "chat" && <ChatSection />}
         {section === "voice" && <VoiceSection />}
         {section === "integrations" && <IntegrationsSection />}
@@ -76,16 +82,46 @@ export default function AIPage() {
           </div>
         </div>
       )}
+      {showKBPicker && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+          <div className="w-full max-w-md rounded-md bg-background p-4 shadow-lg">
+            <div className="mb-3 flex items-center justify-between">
+              <div className="text-sm font-semibold">Select Knowledge Base</div>
+              <button onClick={() => setShowKBPicker(false)} className="rounded p-1 text-sm hover:bg-muted">✕</button>
+            </div>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <input placeholder="Search Knowledge Base" className="w-full rounded-md border bg-background px-3 py-2 text-sm outline-none" />
+                <button className="whitespace-nowrap rounded-md bg-foreground px-3 py-2 text-sm text-background">+ New Knowledge Base</button>
+              </div>
+              <div className="divide-y rounded-md border">
+                {["Default Knowledge Base", "Marketing KB", "Support KB"].map((name) => (
+                  <button
+                    key={name}
+                    onClick={() => { setKbName(name); setShowKBPicker(false) }}
+                    className={`flex w-full items-start justify-between px-3 py-3 text-left text-sm hover:bg-muted ${kbName === name ? "bg-muted" : ""}`}
+                  >
+                    <div>
+                      <div className="font-medium">{name}</div>
+                      <div className="text-xs text-muted-foreground">{name === "Default Knowledge Base" ? "Default knowledge base" : "Custom knowledge base"}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
 
-function KBSection() {
+function KBSection({ kbName, onOpenPicker }: { kbName: string; onOpenPicker: () => void }) {
   const [kbTab, setKbTab] = useState<"faq" | "website" | "file">("faq")
   return (
     <>
       <div className="flex items-center justify-between border-b p-3 lg:p-4">
-        <div className="text-sm font-semibold">Default Knowledge Base</div>
+        <button onClick={onOpenPicker} className="text-left text-sm font-semibold hover:underline">{kbName} ▾</button>
         <div className="flex items-center gap-2">
           <button className="rounded-md bg-background px-3 py-2 text-sm shadow-sm ring-1 ring-inset ring-muted hover:bg-muted">Import CSV</button>
           <button className="rounded-md bg-foreground px-3 py-2 text-sm text-background">+ Add FAQ</button>
